@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: nocap
+
+  datasource:
+    url: jdbc:h2:mem:nocap
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# ========================================
+# TOP-LEVEL STRIPE CONFIG (CORRECT) ✅
+# ========================================
+stripe:
+  test:
+    secret: sk_test_XXXXXXXXXXXXXXXX
+    webhook: whsec_test_XXXXXXXXXXXXXXXX
+  prod:
+    secret: sk_live_XXXXXXXXXXXXXXXX
+    webhook: whsec_live_XXXXXXXXXXXXXXXX
+
+# ========================================
+# TOP-LEVEL APP CONFIG (CORRECT) ✅
+# ========================================
+app:
+  environment: test   # change to 'prod' in production
